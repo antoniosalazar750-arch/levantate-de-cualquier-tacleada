@@ -1,12 +1,15 @@
 /* CONTENIDO — "Levántate de cualquier tacleada", de Daniel Macías (WAS Editorial) */
 window.APP = {
   config: {
-    wa: "",                 // WhatsApp de Dani con 52, ej. "523312345678"
-    endpoint: "",           // URL del Apps Script (registro y métricas)
-    registro: false,
+    app: "Dani",            // nombre corto con el que se identifica esta app en el Sheet
+    wa: "523319972903",
+    endpoint: "",           // URL del Apps Script (registro, pedidos y métricas)
+    comunidad: "",          // enlace del grupo o comunidad de WhatsApp de Dani
+    registro: true,
     sitio: "levantate-de-cualquier-tacleada.vercel.app",
-    firmado: "https://waseditorial.com/bookstore/#!/search?keyword=tacleada",
-    amz: "", ml: "", editorial: ""
+    firmado: "libro.html#pedido",
+    editorial: "https://waseditorial.com/bookstore/#!/Levantate-de-cualquier-tacleada/p/873455942",
+    amz: "", ml: ""
   },
 
   libro: {
@@ -39,8 +42,78 @@ window.APP = {
     texto: "Martha, la esposa de Daniel, es neurocoach y escribió La mente que aprendió a doler. Su test te muestra qué aprendió a sostener tu mente.",
     items: [
       { img: "libro-martha.jpg", titulo: "La mente que aprendió a doler", texto: "Test de 3 minutos con ejercicios del libro de Martha.", boton: "Hacer el test de Martha", enlace: "https://la-mente-que-aprendio-a-doler.vercel.app/?utm_source=app-dani", ev: "clic_tienda_martha" },
-      { titulo: "Llévate los dos libros", texto: "Levántate de cualquier tacleada + La mente que aprendió a doler, con precio especial.", boton: "Pedir los dos por WhatsApp", wa: "Hola Dani, hice el test y me salió {nombre}. Quiero los dos libros con el precio especial.", ev: "clic_tienda_combo", secundario: true }
+      { titulo: "Llévate los dos libros", texto: "Levántate de cualquier tacleada + La mente que aprendió a doler, dedicados y con precio especial.", boton: "Pedir los dos dedicados", enlace: "libro.html#pedido", ev: "clic_tienda_combo", secundario: true }
     ]
+  },
+
+  acompanamiento: {
+    kicker: "Nadie juega solo",
+    titulo: "Únete al equipo de Dani",
+    texto: "En la comunidad de WhatsApp Dani comparte reflexiones, ejercicios del libro y avisos de sus próximas pláticas. Un espacio para levantarte acompañado.",
+    boton: "Entrar al grupo de WhatsApp",
+    enviar: "Quiero unirme al equipo"
+  },
+
+  landing: {
+    prefijo: "LT",
+    titular: "Levántate de cualquier tacleada",
+    bajada: "Una quiebra, un infarto, una amputación y un corazón que se detuvo. Daniel se levantó de cada tacleada y te comparte el método para que tú también vuelvas a ponerte de pie.",
+    testBoton: "Haz el test: ¿qué te está tacleando hoy?",
+    paraQuien: [
+      "La vida te tacleó con una pérdida: tu salud, tu trabajo, tu negocio o alguien que amabas.",
+      "Te descubres preguntando “¿por qué a mí?” y no encuentras cómo ponerte de pie.",
+      "Eres de los que aguantan todo solos y te cuesta muchísimo pedir ayuda.",
+      "Vives una amputación, una enfermedad o un cambio en tu cuerpo que no elegiste.",
+      "Acompañas a alguien que está en el suelo y quieres saber cómo ayudarle."
+    ],
+    historia: {
+      titulo: "Daniel conoce el suelo, y también el camino de regreso",
+      parrafos: [
+        "Daniel Macías aprendió las reglas de la vida en una cancha de futbol americano. Años después, la vida lo tacleó una y otra vez: una quiebra, un cuerpo que llevaba tiempo avisando, la amputación de una pierna el 4 de junio de 2023 y un corazón que se detuvo.",
+        "En lugar de quedarse en el piso, tomó una decisión. Con su esposa Martha, su familia y sus hermanos del futbol americano volvió a caminar con una prótesis, y en 2024 regresó al campo para tocar, una por una, las cuatro esquinas.",
+        "Este libro no es una historia de lástima ni de superhéroes. Es el método que usó para levantarse, con un ejercicio al final de cada capítulo para que tú encuentres tu siguiente jugada.",
+        "Hoy Daniel da pláticas y sueña con crear una fundación que ayude a quienes no pueden pagar una prótesis."
+      ]
+    },
+    cita: { t: "El punto de inflexión nunca es la tragedia; es la decisión.", r: "Daniel Macías" },
+    capitulosTitulo: "Siete capítulos, siete jugadas",
+    capitulosIntro: "Cada capítulo trae una historia, una enseñanza y un ejercicio para ponerla en práctica.",
+    capitulos: [
+      [1, "Mi primer amor y las reglas del juego", "Lo que la cancha le enseñó sobre caer y volver a ponerse de pie."],
+      [2, "El acuerdo invisible y la montaña rusa de la abundancia", "Cuando el dinero se va y descubres cuál es tu verdadero capital."],
+      [3, "Cuando el cuerpo habla", "Las señales que ignoramos hasta que el cuerpo tiene que gritar."],
+      [4, "El 4 de junio: los que se volvieron mis manos y mis pies", "La amputación y las personas que se volvieron su sostén."],
+      [5, "La vez que me fui y me dejaron volver", "Lo que entendió cuando estuvo a punto de no regresar."],
+      [6, "El punto de inflexión: la decisión", "El momento en que dejas de preguntar por qué y decides qué hacer."],
+      [7, "Tu mente es el sistema operativo", "Cómo administrar los pensamientos que te tiran de noche."]
+    ],
+    testTitulo: "¿Qué te está tacleando hoy?",
+    testTexto: "18 frases, tres minutos. Descubre qué capítulo es para ti hoy y cuál es tu siguiente jugada.",
+    pedidoTitulo: "Pide tu libro firmado y dedicado por Daniel",
+    pedidoTexto: "Daniel lo dedica a mano para ti o para la persona que elijas, y te lo enviamos a donde estés.",
+    precios: {
+      uno: { precio: "", pago: "" },     // ej. { precio: "$350", pago: "https://mpago.la/..." }
+      combo: { precio: "", pago: "" }
+    },
+    envio: "",                          // ej. "$150 a todo México"
+    entregaLocal: "En Guadalajara. Acordamos el lugar contigo por WhatsApp.",
+    combo: {
+      titulo: "Los dos libros: Daniel y Martha",
+      texto: "Levántate de cualquier tacleada + La mente que aprendió a doler, ambos dedicados y con precio especial.",
+      img: "libro-martha.jpg",
+      otroTitulo: "La mente que aprendió a doler, de Martha Lugo",
+      otroTexto: "Martha, esposa de Daniel y neurocoach, explica por qué tu mente repite el dolor y cómo enseñarle un camino nuevo.",
+      enlace: "https://la-mente-que-aprendio-a-doler.vercel.app/libro.html?utm_source=landing-dani",
+      boton: "Conoce el libro de Martha"
+    },
+    faq: [
+      ["¿Cuánto cuesta el envío?", "Se envía por paquetería (Fedex o Estafeta) y cuesta alrededor de $130 a $150, según tu ciudad. Te confirmamos el total exacto por WhatsApp antes de pagar."],
+      ["¿Cómo pago?", "Con tarjeta o transferencia a través de Mercado Pago. Te mandamos el enlace por WhatsApp junto con el total."],
+      ["¿Cuánto tarda en llegar?", "Lo dedicamos y lo enviamos en cuanto se confirma tu pago. La paquetería tarda de 1 a 3 días hábiles."],
+      ["¿Puedo regalarlo?", "Sí. Escribe el nombre de la persona en la dedicatoria y la dirección donde quieres que llegue."],
+      ["¿Lo puedo comprar sin dedicatoria?", "Sí, en la tienda de WAS Editorial. El enlace está al final de esta página."]
+    ],
+    redes: []                           // ej. [["Instagram", "https://instagram.com/..."]]
   },
 
   escena: "escena.jpg",
@@ -56,7 +129,7 @@ window.APP = {
     tarjeta2: "Mi siguiente jugada",
     ritualTitulo: "7 días para volver a ponerte de pie",
     nota: "Ahorita, ¿qué quieres hacer?",
-    firmado: "Consigue el libro",
+    firmado: "Pide tu ejemplar dedicado",
     notaIntro: "Un ejercicio de reflexión basado en el libro. No es un diagnóstico.",
     pieLegal: "Ejercicio de reflexión; no es un diagnóstico ni sustituye atención médica o psicológica. Si sientes que ya no puedes más, llama a la Línea de la Vida: 800 911 2000, las 24 horas."
   },
