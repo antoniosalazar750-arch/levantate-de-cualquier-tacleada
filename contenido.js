@@ -93,7 +93,7 @@ window.APP = {
     pedidoTexto: "Daniel lo dedica a mano para ti o para la persona que elijas, y te lo enviamos a donde estés.",
     precios: {
       uno: { precio: "", pago: "" },     // ej. { precio: "$350", pago: "https://mpago.la/..." }
-      combo: { precio: "", pago: "" }
+      combo: { precio: "$710 envío incluido", pago: "" }
     },
     envio: "",                          // ej. "$150 a todo México"
     entregaLocal: "En Guadalajara. Acordamos el lugar contigo por WhatsApp.",
