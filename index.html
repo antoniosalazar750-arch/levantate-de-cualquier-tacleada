@@ -291,7 +291,7 @@ function result(){
     ${FIL&&B.evento?`<p class="banner" style="margin:0 0 12px">${esc(B.evento.banner||"Estás en la presentación: al terminar, pide tu ejemplar firmado en la mesa.")}</p>`:""}
     ${C.firmado?`<a class="btn" data-ev="clic_firmado" href="${esc(C.firmado)}" target="_blank" rel="noopener">${esc(TX.firmado)}</a>`:""}
     ${C.wa?`<a class="walink" data-ev="clic_whatsapp" href="${wa(signed)}" target="_blank" rel="noopener">${C.firmado?"o pídelo":"Pídelo"} por WhatsApp con tu resultado →</a>`:""}
-    <div class="links">${[["clic_amazon","Amazon",C.amz],["clic_mercadolibre","Mercado Libre",C.ml],["clic_editorial","Editorial",C.editorial]].filter(x=>x[2]).map(([e,t,u])=>`<a class="btn ghost small" data-ev="${e}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>
+    <div class="links">${[["clic_amazon","Amazon",C.amz],["clic_mercadolibre","Mercado Libre",C.ml],["clic_editorial","Compra en línea directo en "+(B.editorial||"la editorial")+(B.precio?" · "+B.precio:""),C.editorial]].filter(x=>x[2]).map(([e,t,u])=>`<a class="btn ghost small" data-ev="${e}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join("")}</div>
     ${B.evento?`<div class="event"><div class="d"><b>${esc(B.evento.dia)}</b><span>${esc(B.evento.mes)}</span></div><div><strong>${esc(B.evento.titulo)}</strong><div class="mute">${esc(B.evento.cuando)}</div></div></div>
     <div class="stack"><a class="btn ghost small" data-ev="clic_fil" href="${wa(`Hola ${B.autorCorto}, quiero asistir a: ${B.evento.titulo}, de “${B.titulo}”.`)}" target="_blank" rel="noopener">Quiero ir a la presentación</a></div>`:""}
    </div>

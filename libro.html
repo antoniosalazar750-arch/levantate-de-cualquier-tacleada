@@ -123,7 +123,7 @@ $("root").innerHTML=`
   <a class="btn gold" href="#pedido" data-ev="clic_hero_pedido">Quiero mi ejemplar dedicado</a>
   <a class="btn ghost small" href="./?utm_source=landing" data-ev="clic_hero_test">${esc(L.testBoton||"Haz el test del libro")}</a>
  </div>
- ${P.uno&&P.uno.precio?`<div class="price">${esc(P.uno.precio)}${L.envio?` · Envío: ${esc(L.envio)}`:""}</div>`:""}
+ ${P.uno&&P.uno.precio?`<div class="price">${esc(P.uno.precio)} · Firmado y dedicado por ${esc(B.autorCorto||B.autor)}</div>`:""}
 </div></header>
 
 ${L.paraQuien?`<section><div class="wrap">
@@ -176,7 +176,7 @@ ${PR?`<section><div class="wrap"><div class="press">
   <textarea id="pm" maxlength="240" placeholder="Algo que quieras que ${esc(B.autorCorto||"el autor")} tome en cuenta al dedicarlo"></textarea>
   <label class="f">Entrega</label>
   <div class="opts">
-   <label class="opt"><input type="radio" name="ent" value="envio" checked><div><b>Envío a domicilio</b><span>${esc(L.envio?"Costo de envío: "+L.envio:"Por paquetería a todo México, llega en 1 a 3 días.")}</span></div></label>
+   <label class="opt"><input type="radio" name="ent" value="envio" checked><div><b>Envío a domicilio</b><span>Por paquetería a todo México.</span></div></label>
    ${L.entregaLocal?`<label class="opt"><input type="radio" name="ent" value="local"><div><b>Entrega en mano</b><span>${esc(L.entregaLocal)}</span></div></label>`:""}
   </div>
   <div id="dir">
@@ -193,6 +193,13 @@ ${PR?`<section><div class="wrap"><div class="press">
  <div class="done hide" id="pdone"></div>
 </div></section>
 
+${C.editorial?`<section><div class="wrap"><div class="press">
+ <div class="kicker">Compra en línea</div><h3>¿Lo quieres sin dedicatoria?</h3>
+ <p class="mute">Cómpralo en línea directo en la tienda de ${esc(B.editorial||"la editorial")}${P.uno&&P.uno.precio?` al mismo precio, ${esc(P.uno.precio)}`:""}.</p>
+ <a class="btn" data-ev="clic_editorial" href="${esc(C.editorial)}" target="_blank" rel="noopener">Comprar en ${esc(B.editorial||"la editorial")}</a>
+ ${C.ml||C.amz?`<div style="display:grid;gap:10px;margin-top:10px">${C.ml?`<a class="btn ghost small" style="color:var(--ink)" data-ev="clic_mercadolibre" href="${esc(C.ml)}" target="_blank" rel="noopener">Mercado Libre</a>`:""}${C.amz?`<a class="btn ghost small" style="color:var(--ink)" data-ev="clic_amazon" href="${esc(C.amz)}" target="_blank" rel="noopener">Amazon</a>`:""}</div>`:""}
+</div></div></section>`:""}
+
 ${L.faq?`<section class="faq"><div class="wrap">
  <div class="kicker">Preguntas frecuentes</div><h2>Antes de pedirlo</h2>
  ${L.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
@@ -204,10 +211,8 @@ ${CB&&CB.enlace?`<section><div class="wrap">
 </div></section>`:""}
 
 <footer><div class="wrap">
- ${C.editorial?`<p>¿Prefieres comprarlo sin dedicatoria? <a data-ev="clic_editorial" href="${esc(C.editorial)}" target="_blank" rel="noopener">Cómpralo en ${esc(B.editorial||"la editorial")}</a>${C.ml?` · <a data-ev="clic_mercadolibre" href="${esc(C.ml)}" target="_blank" rel="noopener">Mercado Libre</a>`:""}${C.amz?` · <a data-ev="clic_amazon" href="${esc(C.amz)}" target="_blank" rel="noopener">Amazon</a>`:""}</p>`:""}
  ${L.redes?`<p>${L.redes.map(([t,u])=>`<a data-ev="clic_redes" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>`:""}
  <p>${esc(B.titulo)} · ${esc(B.autor)} · ${esc(B.editorial||"")}</p>
- ${A.credito?`<p>${esc(A.credito.texto)}</p>`:""}
 </div></footer>`;
 
 document.addEventListener("click",e=>{const a=e.target.closest("[data-ev]");if(a)track(a.dataset.ev)});
@@ -240,7 +245,7 @@ $("pf").onsubmit=e=>{
  d.innerHTML=`<div class="id">Pedido ${esc(id)}</div><h3>¡Gracias, ${esc(n.split(" ")[0])}!</h3>
   <p class="mute">${C.wa?"Se abrió WhatsApp con tu pedido. Si no se abrió o no lo enviaste, usa el botón de abajo: ahí te confirmamos todo.":"Recibimos tu pedido. Te escribiremos por WhatsApp para confirmarlo."}</p>
   ${C.wa?`<a class="btn" data-ev="clic_reenviar_pedido" href="${esc(wa(texto))}" target="_blank" rel="noopener">Enviar mi pedido por WhatsApp</a>`:""}
-  ${pago?`<a class="btn gold" data-ev="clic_pagar" href="${esc(pago)}" target="_blank" rel="noopener">Pagar ahora con tarjeta o transferencia</a><p class="mute" style="font-size:14px;margin:0">${esc(L.notaPago||"Si pagas ahora, manda tu comprobante por el mismo WhatsApp.")}</p>`:""}
+  ${pago?`<a class="btn gold" data-ev="clic_pagar" href="${esc(pago)}" target="_blank" rel="noopener">Pagar ahora con tarjeta o transferencia</a><p class="mute" style="font-size:14px;margin:0">${esc((pr.p&&pr.p.nota)||L.notaPago||"Si pagas ahora, manda tu comprobante por el mismo WhatsApp.")}</p>`:""}
   ${C.comunidad?`<a class="btn ghost small" style="color:var(--ink)" data-ev="clic_comunidad" href="${esc(C.comunidad)}" target="_blank" rel="noopener">Únete a la comunidad en WhatsApp</a>`:""}`;
  d.scrollIntoView({behavior:"smooth",block:"start"});
 };

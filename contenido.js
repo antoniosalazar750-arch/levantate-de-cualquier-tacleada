@@ -18,6 +18,7 @@ window.APP = {
     autor: "Daniel Macías",
     autorCorto: "Dani",
     editorial: "WAS Editorial",
+    precio: "$379",
     portada: "libro.jpg",
     portadaCompacta: true,
     gancho: "Una quiebra, un infarto, una amputación y un corazón que se detuvo. Daniel se levantó de cada tacleada y te comparte el método para que tú también vuelvas a ponerte de pie.",
@@ -92,10 +93,9 @@ window.APP = {
     pedidoTitulo: "Pide tu libro firmado y dedicado por Daniel",
     pedidoTexto: "Daniel lo dedica a mano para ti o para la persona que elijas, y te lo enviamos a donde estés.",
     precios: {
-      uno: { precio: "", pago: "" },     // ej. { precio: "$350", pago: "https://mpago.la/..." }
-      combo: { precio: "$710 envío incluido", pago: "" }
+      uno: { precio: "$379", pago: "https://mpago.la/19Byucg", nota: "Si elegiste envío a domicilio, te confirmamos por WhatsApp el costo del envío. Al pagar, manda tu comprobante por el mismo WhatsApp." },
+      combo: { precio: "$710 con envío incluido", pago: "" }
     },
-    envio: "",                          // ej. "$150 a todo México"
     entregaLocal: "En Guadalajara. Acordamos el lugar contigo por WhatsApp.",
     combo: {
       titulo: "Los dos libros: Daniel y Martha",
@@ -107,11 +107,11 @@ window.APP = {
       boton: "Conoce el libro de Martha"
     },
     faq: [
-      ["¿Cuánto cuesta el envío?", "Se envía por paquetería (Fedex o Estafeta) y cuesta alrededor de $130 a $150, según tu ciudad. Te confirmamos el total exacto por WhatsApp antes de pagar."],
-      ["¿Cómo pago?", "Con tarjeta o transferencia a través de Mercado Pago. Te mandamos el enlace por WhatsApp junto con el total."],
-      ["¿Cuánto tarda en llegar?", "Lo dedicamos y lo enviamos en cuanto se confirma tu pago. La paquetería tarda de 1 a 3 días hábiles."],
+      ["¿Cómo se envía?", "Por paquetería a todo México. Te confirmamos el costo del envío por WhatsApp antes de pagar. En el paquete de los dos libros, el envío ya está incluido."],
+      ["¿Cómo pago?", "Con tarjeta o transferencia a través de Mercado Pago. Al enviar tu pedido aparece el botón de pago, y también te mandamos el enlace por WhatsApp."],
+      ["¿Cuándo lo envían?", "Lo dedicamos y lo enviamos por paquetería en cuanto se confirma tu pago."],
       ["¿Puedo regalarlo?", "Sí. Escribe el nombre de la persona en la dedicatoria y la dirección donde quieres que llegue."],
-      ["¿Lo puedo comprar sin dedicatoria?", "Sí, en la tienda de WAS Editorial. El enlace está al final de esta página."]
+      ["¿Lo puedo comprar sin dedicatoria?", "Sí, en línea directo en la tienda de WAS Editorial, al mismo precio. El botón está arriba de estas preguntas."]
     ],
     redes: []                           // ej. [["Instagram", "https://instagram.com/..."]]
   },
@@ -129,7 +129,7 @@ window.APP = {
     tarjeta2: "Mi siguiente jugada",
     ritualTitulo: "7 días para volver a ponerte de pie",
     nota: "Ahorita, ¿qué quieres hacer?",
-    firmado: "Pide tu ejemplar dedicado",
+    firmado: "Pide tu ejemplar dedicado · $379",
     notaIntro: "Un ejercicio de reflexión basado en el libro. No es un diagnóstico.",
     pieLegal: "Ejercicio de reflexión; no es un diagnóstico ni sustituye atención médica o psicológica. Si sientes que ya no puedes más, llama a la Línea de la Vida: 800 911 2000, las 24 horas."
   },
@@ -258,5 +258,5 @@ window.APP = {
     ["R", "Vivo atrapado entre lo que pasó y lo que me preocupa que pase."]
   ],
 
-  credito: { texto: "App creada por Antonio Salazar", link: "¿Quieres una para tu libro?", enlace: "https://tu-libro-en-una-app.vercel.app/" }
+  credito: null
 };
